@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamon Hub - Unumdorlik va Shaxsiy Rivojlanish Portali</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for Financial & Analytics Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Canvas Confetti for Achievements -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scrollbar-width: thin;
+        }
+        
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 41, 59, 0.8);
+        }
+
+        .nav-link.active {
+            background-color: rgba(2, 132, 199, 0.1);
+            color: #0284c7;
+            border-right: 3px solid #0284c7;
+        }
+        .dark .nav-link.active {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border-right: 3px solid #38bdf8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col md:flex-row antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-full md:w-64 bg-white dark:bg-slate-900 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 flex-shrink-0 z-30 transition-all duration-300">
+        <div class="p-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-cube text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight text-slate-900 dark:text-white">Zamon<span class="text-brand-500">Hub</span></h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Unumdorlik Portali</p>
+                </div>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav id="nav-menu" class="hidden md:block px-3 py-2 space-y-1">
+            <a href="#" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                <span>Bosh Sahifa</span>
+            </a>
+            <a href="#" onclick="switchTab('ai-assistant')" id="nav-ai-assistant" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-indigo-500"></i>
+                <span>AI Yordamchi</span>
+            </a>
+            <a href="#" onclick="switchTab('tasks')" id="nav-tasks" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-list-check w-5 text-center"></i>
+                <span>Vazifalar</span>
+            </a>
+            <a href="#" onclick="switchTab('finance')" id="nav-finance" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-wallet w-5 text-center"></i>
+                <span>Moliya & Boshqaruv</span>
+            </a>
+            <a href="#" onclick="switchTab('habits')" id="nav-habits" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-fire w-5 text-center text-amber-500"></i>
+                <span>Odatlar Nazorati</span>
+            </a>
+            <a href="#" onclick="switchTab('pomodoro')" id="nav-pomodoro" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-stopwatch w-5 text-center"></i>
+                <span>Fokus Xonasi</span>
+            </a>
+            <a href="#" onclick="switchTab('utilities')" id="nav-utilities" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i>
+                <span>Utility Asboblar</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="mt-auto p-4 border-t border-slate-200 dark:border-slate-800 hidden md:block">
+            <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-800/60 p-3 rounded-xl">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-moon text-slate-600 dark:text-slate-300"></i>
+                    <span class="text-xs font-semibold">Tungi Rejim</span>
+                </div>
+                <button id="theme-toggle" onclick="toggleTheme()" class="w-12 h-6 bg-slate-300 dark:bg-brand-600 rounded-full p-1 transition-colors relative">
+                    <div class="w-4 h-4 bg-white rounded-full transition-transform transform translate-x-0 dark:translate-x-6 shadow"></div>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto min-h-screen">
+        
+        <!-- Header Bar -->
+        <header class="sticky top-0 z-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <h2 id="page-title" class="text-xl font-bold text-slate-800 dark:text-white">Bosh Sahifa</h2>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openSettingsModal()" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Sozlamalar">
+                    <i class="fa-solid fa-gear text-lg"></i>
+                </button>
+                <div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+                <div class="flex items-center gap-3 pl-1">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white font-bold text-sm shadow">
+                        ZH
+                    </div>
+                    <div class="hidden sm:block text-left">
+                        <p class="text-xs font-bold leading-none text-slate-800 dark:text-slate-100">Foydalanuvchi</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Firebase Active</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Views Container -->
+        <div class="p-6 space-y-6 flex-1">
+
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="view-dashboard" class="space-y-6">
+                <!-- Welcome Banner -->
+                <div class="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white shadow-xl relative overflow-hidden">
+                    <div class="relative z-10 max-w-2xl space-y-3">
+                        <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider">Kunlik Ilhom</span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">Xush kelibsiz! Bugungi rejalaringizni amalga oshirish vaqti keldi.</h3>
+                        <p id="daily-quote" class="text-slate-100 text-sm italic opacity-90">"Muvaffaqiyat — bu har kuni takrorlanadigan kichik harakatlar yig'indisidir."</p>
+                    </div>
+                    <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Bugungi Vazifalar</p>
+                            <h4 id="stat-tasks" class="text-2xl font-bold text-slate-800 dark:text-white mt-0.5">0 / 0</h4>
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Odatlar Ketma-ketligi</p>
+                            <h4 id="stat-streak" class="text-2xl font-bold text-slate-800 dark:text-white mt-0.5">0 Kun</h4>
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Oylik Balans</p>
+                            <h4 id="stat-balance" class="text-2xl font-bold text-slate-800 dark:text-white mt-0.5">0 UZS</h4>
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Fokus Ish Soati</p>
+                            <h4 id="stat-pomodoro" class="text-2xl font-bold text-slate-800 dark:text-white mt-0.5">0 daqiqa</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Widgets -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Quick Notes Widget -->
+                    <div class="lg:col-span-2 p-6 rounded-2xl glass-panel shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-base flex items-center gap-2">
+                                <i class="fa-solid fa-note-sticky text-amber-500"></i> Tezkor Qaydlar
+                            </h4>
+                            <span class="text-xs text-slate-400">Avto-saqlanadi</span>
+                        </div>
+                        <textarea id="quick-notes" rows="6" oninput="saveNotes()" placeholder="Muhim fikrlar, g'oyalar va eslatmalaringizni shu yerga yozing..." class="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm leading-relaxed transition"></textarea>
+                    </div>
+
+                    <!-- AI Assistant Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white shadow-md flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-lg">Gemini AI Yordamchisi</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Savollaringizga javob oling, maqolalar yozing yoki g'oyalar to'plang. Gemini 3 Flash modeli integratsiya qilingan.</p>
+                        </div>
+                        <button onclick="switchTab('ai-assistant')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition shadow-lg shadow-indigo-600/30">
+                            AIni Ochish
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. AI ASSISTANT VIEW -->
+            <section id="view-ai-assistant" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-[calc(100vh-180px)] min-h-[500px]">
+                    <!-- AI Control Sidebar -->
+                    <div class="p-5 rounded-2xl glass-panel space-y-5 flex flex-col">
+                        <h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 uppercase tracking-wider">Rejimni Tanlang</h4>
+                        <div class="space-y-2">
+                            <button onclick="setAiMode('chat')" id="ai-mode-chat" class="w-full p-3 rounded-xl flex items-center gap-3 text-sm font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20">
+                                <i class="fa-solid fa-comments"></i> Erkin Chat
+                            </button>
+                            <button onclick="setAiMode('summarize')" id="ai-mode-summarize" class="w-full p-3 rounded-xl flex items-center gap-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                <i class="fa-solid fa-compress"></i> Matnni Qisqartirish
+                            </button>
+                            <button onclick="setAiMode('translate')" id="ai-mode-translate" class="w-full p-3 rounded-xl flex items-center gap-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                <i class="fa-solid fa-language"></i> Aqlli Tarjimon
+                            </button>
+                            <button onclick="setAiMode('ideas')" id="ai-mode-ideas" class="w-full p-3 rounded-xl flex items-center gap-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                <i class="fa-solid fa-lightbulb"></i> G'oyalar Generator
+                            </button>
+                        </div>
+                        
+                        <div class="mt-auto p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 space-y-2">
+                            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300"><i class="fa-solid fa-key text-amber-500 mr-1"></i> Gemini API Kalit</p>
+                            <p class="text-[11px] text-slate-500">Kiritilmasa, demo rejimida ishlaydi.</p>
+                            <input type="password" id="gemini-api-key" placeholder="API Key kiriting..." onchange="saveApiKey()" class="w-full p-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        </div>
+                    </div>
+
+                    <!-- AI Chat Box -->
+                    <div class="lg:col-span-3 rounded-2xl glass-panel flex flex-col overflow-hidden">
+                        <!-- Messages Area -->
+                        <div id="ai-messages" class="flex-1 p-6 overflow-y-auto space-y-4">
+                            <div class="flex items-start gap-3 max-w-2xl">
+                                <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 text-sm">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="p-4 rounded-2xl rounded-tl-none bg-slate-200 dark:bg-slate-800 text-sm leading-relaxed">
+                                    Salom! Men Gemini AI intellektual yordamchisiman. Sizga qanday ko'mak bera olaman?
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Input Bar -->
+                        <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 flex gap-2">
+                            <input type="text" id="ai-input" placeholder="Xabaringizni yozing..." onkeydown="if(event.key==='Enter') sendAiMessage()" class="flex-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <button onclick="sendAiMessage()" id="ai-send-btn" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition flex items-center gap-2">
+                                <span>Yuborish</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TASKS VIEW -->
+            <section id="view-tasks" class="hidden space-y-6">
+                <!-- Task Input Bar -->
+                <div class="p-5 rounded-2xl glass-panel shadow-sm flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="task-input" placeholder="Yangi vazifa nomini kiriting..." class="flex-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <select id="task-category" class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="Ish">Ish</option>
+                        <option value="O'qish">O'qish</option>
+                        <option value="Shaxsiy">Shaxsiy</option>
+                        <option value="Salomatlik">Salomatlik</option>
+                    </select>
+                    <button onclick="addTask()" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Qo'shish
+                    </button>
+                </div>
+
+                <!-- Task Filter Tabs -->
+                <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <button onclick="filterTasks('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white">Barchasi</button>
+                    <button onclick="filterTasks('pending')" id="filter-pending" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800">Bajarilmoqda</button>
+                    <button onclick="filterTasks('completed')" id="filter-completed" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800">Bajarilgan</button>
+                </div>
+
+                <!-- Task List -->
+                <div id="tasks-container" class="space-y-3">
+                    <!-- Tasks injected by JavaScript -->
+                </div>
+            </section>
+
+            <!-- 4. FINANCE VIEW -->
+            <section id="view-finance" class="hidden space-y-6">
+                <!-- Finance Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm border-l-4 border-emerald-500">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Jami Daromad</p>
+                        <h4 id="total-income" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0 UZS</h4>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm border-l-4 border-rose-500">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Jami Xarajat</p>
+                        <h4 id="total-expense" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0 UZS</h4>
+                    </div>
+                    <div class="p-5 rounded-2xl glass-panel shadow-sm border-l-4 border-brand-500">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sof Balans</p>
+                        <h4 id="net-balance" class="text-2xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">0 UZS</h4>
+                    </div>
+                </div>
+
+                <!-- Finance Operations Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Add Transaction Form -->
+                    <div class="p-6 rounded-2xl glass-panel shadow-sm space-y-4">
+                        <h4 class="font-bold text-base">O'tkazma Qo'shish</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500">Turi</label>
+                                <select id="fin-type" class="w-full mt-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="expense">Xarajat (-)</option>
+                                    <option value="income">Daromad (+)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500">Mablaq (UZS)</label>
+                                <input type="number" id="fin-amount" placeholder="100000" class="w-full mt-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500">Tavsif</label>
+                                <input type="text" id="fin-desc" placeholder="Masalan: Tushlik yoki Ish haqi" class="w-full mt-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <button onclick="addTransaction()" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition">
+                                Operatsiyani Saqlash
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Finance Chart & Transactions History -->
+                    <div class="lg:col-span-2 p-6 rounded-2xl glass-panel shadow-sm space-y-4">
+                        <h4 class="font-bold text-base">So'nggi Amallar va Tahlil</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                            <div class="h-48 flex items-center justify-center">
+                                <canvas id="financeChart"></canvas>
+                            </div>
+                            <div id="transactions-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                                <!-- Transactions injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. HABIT TRACKER VIEW -->
+            <section id="view-habits" class="hidden space-y-6">
+                <div class="p-5 rounded-2xl glass-panel shadow-sm flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="habit-input" placeholder="Yangi odat nomini kiriting (Masalan: Kitob o'qish, Sport...)" class="flex-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button onclick="addHabit()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-fire"></i> Odat Qo'shish
+                    </button>
+                </div>
+
+                <div id="habits-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Habits injected by JS -->
+                </div>
+            </section>
+
+            <!-- 6. POMODORO VIEW -->
+            <section id="view-pomodoro" class="hidden space-y-6">
+                <div class="max-w-xl mx-auto p-8 rounded-3xl glass-panel shadow-xl text-center space-y-8">
+                    <div class="flex justify-center gap-3">
+                        <button onclick="setTimerMode('work')" id="timer-mode-work" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white">Ish (25 daq)</button>
+                        <button onclick="setTimerMode('shortBreak')" id="timer-mode-short" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800">Qisqa Tanaffus (5 daq)</button>
+                        <button onclick="setTimerMode('longBreak')" id="timer-mode-long" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800">Uzun Tanaffus (15 daq)</button>
+                    </div>
+
+                    <div class="py-6">
+                        <span id="timer-display" class="text-7xl font-extrabold tracking-tight font-mono text-slate-900 dark:text-white">25:00</span>
+                        <p id="timer-status" class="text-sm text-slate-500 dark:text-slate-400 mt-3 font-semibold">Diqqatingizni jamlang va ishga kirishing!</p>
+                    </div>
+
+                    <div class="flex justify-center items-center gap-4">
+                        <button onclick="toggleTimer()" id="timer-start-btn" class="w-16 h-16 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white text-2xl shadow-lg shadow-brand-500/30 flex items-center justify-center transition">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button onclick="resetTimer()" class="w-12 h-12 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-lg flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. UTILITIES VIEW -->
+            <section id="view-utilities" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Password Generator -->
+                    <div class="p-6 rounded-2xl glass-panel shadow-sm space-y-4">
+                        <h4 class="font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-key text-brand-500"></i> Parol Generatori
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="flex gap-2">
+                                <input type="text" id="gen-password-out" readonly placeholder="Kuchli parol..." class="flex-1 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-mono">
+                                <button onclick="copyGeneratedPassword()" class="px-4 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm"><i class="fa-solid fa-copy"></i></button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span>Uzunlik: <b id="pass-length-val">12</b></span>
+                                <input type="range" id="pass-length" min="6" max="32" value="12" oninput="document.getElementById('pass-length-val').innerText = this.value" class="w-2/3">
+                            </div>
+                            <button onclick="generatePassword()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition">
+                                Yangi Parol Yaratish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Text Analyzer -->
+                    <div class="p-6 rounded-2xl glass-panel shadow-sm space-y-4">
+                        <h4 class="font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-i-cursor text-indigo-500"></i> Matn Tahlilchisi
+                        </h4>
+                        <textarea id="analyzer-text" rows="3" oninput="analyzeText()" placeholder="Matn kiriting..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:outline-none"></textarea>
+                        <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                            <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
+                                <span class="text-slate-400 block">So'zlar</span>
+                                <b id="word-count" class="text-sm">0</b>
+                            </div>
+                            <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
+                                <span class="text-slate-400 block">Belgilar</span>
+                                <b id="char-count" class="text-sm">0</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QR Code Generator -->
+                    <div class="p-6 rounded-2xl glass-panel shadow-sm space-y-4">
+                        <h4 class="font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-qrcode text-emerald-500"></i> QR Kod Generator
+                        </h4>
+                        <input type="text" id="qr-input" placeholder="Havola yoki matn..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs focus:outline-none">
+                        <button onclick="generateQrCode()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
+                            QR Kod Yaratish
+                        </button>
+                        <div id="qr-output" class="flex justify-center pt-2"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Global Application State
+        const state = {
+            theme: localStorage.getItem('zh_theme') || 'dark',
+            activeTab: 'dashboard',
+            tasks: JSON.parse(localStorage.getItem('zh_tasks')) || [
+                { id: 1, text: "Firebase ga loyihani joylash", category: "Ish", completed: true },
+                { id: 2, text: "Kunlik rejalarni tuzib chiqish", category: "Shaxsiy", completed: false }
+            ],
+            transactions: JSON.parse(localStorage.getItem('zh_transactions')) || [
+                { id: 1, type: 'income', amount: 2500000, desc: 'Loyiha to\'lovi', date: '2026-08-01' },
+                { id: 2, type: 'expense', amount: 120000, desc: 'Tushlik va qahva', date: '2026-08-02' }
+            ],
+            habits: JSON.parse(localStorage.getItem('zh_habits')) || [
+                { id: 1, name: "Har kuni 20 bet kitob o'qish", streak: 5, completedToday: false },
+                { id: 2, name: "Ertalabki badan tarbiya", streak: 12, completedToday: true }
+            ],
+            notes: localStorage.getItem('zh_notes') || '',
+            apiKey: localStorage.getItem('zh_gemini_key') || '',
+            aiMode: 'chat',
+            timer: {
+                minutes: 25,
+                seconds: 0,
+                isRunning: false,
+                mode: 'work', // work, shortBreak, longBreak
+                interval: null
+            }
+        };
+
+        // UI Core Initialization
+        window.onload = function() {
+            initTheme();
+            renderDashboard();
+            renderTasks();
+            renderFinance();
+            renderHabits();
+            document.getElementById('quick-notes').value = state.notes;
+            document.getElementById('gemini-api-key').value = state.apiKey;
+            
+            // Mobile Menu Toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const navMenu = document.getElementById('nav-menu');
+                navMenu.classList.toggle('hidden');
+            });
+        };
+
+        function initTheme() {
+            if (state.theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('zh_theme', state.theme);
+            initTheme();
+        }
+
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            const views = ['dashboard', 'ai-assistant', 'tasks', 'finance', 'habits', 'pomodoro', 'utilities'];
+            
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const nav = document.getElementById(`nav-${v}`);
+                if (v === tabId) {
+                    el.classList.remove('hidden');
+                    if (nav) nav.classList.add('active');
+                } else {
+                    el.classList.add('hidden');
+                    if (nav) nav.classList.remove('active');
+                }
+            });
+
+            const titles = {
+                'dashboard': 'Bosh Sahifa',
+                'ai-assistant': 'Gemini AI Yordamchisi',
+                'tasks': 'Vazifalar Boshqaruvi',
+                'finance': 'Moliya & Boshqaruv',
+                'habits': 'Odatlar Nazorati',
+                'pomodoro': 'Fokus Xonasi',
+                'utilities': 'Utility Asboblar'
+            };
+            document.getElementById('page-title').innerText = titles[tabId] || 'Zamon Hub';
+            
+            // Close mobile menu after click
+            if (window.innerWidth < 768) {
+                document.getElementById('nav-menu').classList.add('hidden');
+            }
+        }
+
+        function renderDashboard() {
+            const completedTasks = state.tasks.filter(t => t.completed).length;
+            document.getElementById('stat-tasks').innerText = `${completedTasks} / ${state.tasks.length}`;
+
+            const maxStreak = state.habits.reduce((max, h) => Math.max(max, h.streak), 0);
+            document.getElementById('stat-streak').innerText = `${maxStreak} Kun`;
+
+            const income = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const expense = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+            document.getElementById('stat-balance').innerText = `${(income - expense).toLocaleString()} UZS`;
+        }
+
+        function saveNotes() {
+            const val = document.getElementById('quick-notes').value;
+            state.notes = val;
+            localStorage.setItem('zh_notes', val);
+        }
+
+        let currentTaskFilter = 'all';
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+
+            let filtered = state.tasks;
+            if (currentTaskFilter === 'pending') filtered = state.tasks.filter(t => !t.completed);
+            if (currentTaskFilter === 'completed') filtered = state.tasks.filter(t => t.completed);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm">Hozircha hech qanday vazifa topilmadi.</div>`;
+                return;
+            }
+
+            filtered.forEach(task => {
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-xl glass-panel shadow-sm flex items-center justify-between gap-3 transition ${task.completed ? 'opacity-60' : ''}`;
+                item.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleTask(${task.id})" class="w-6 h-6 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs ${task.completed ? 'bg-emerald-500 border-emerald-500 text-white' : ''}">
+                            ${task.completed ? '<i class="fa-solid fa-check"></i>' : ''}
+                        </button>
+                        <span class="text-sm font-medium ${task.completed ? 'line-through text-slate-400' : ''}">${escapeHtml(task.text)}</span>
+                        <span class="px-2 py-0.5 text-[10px] rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold">${task.category}</span>
+                    </div>
+                    <button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-rose-500 text-sm transition"><i class="fa-solid fa-trash"></i></button>
+                `;
+                container.appendChild(item);
+            });
+
+            localStorage.setItem('zh_tasks', JSON.stringify(state.tasks));
+            renderDashboard();
+        }
+
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const cat = document.getElementById('task-category').value;
+            if (!input.value.trim()) return;
+
+            state.tasks.push({
+                id: Date.now(),
+                text: input.value.trim(),
+                category: cat,
+                completed: false
+            });
+
+            input.value = '';
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                if (task.completed && typeof confetti === 'function') {
+                    confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } });
+                }
+                renderTasks();
+            }
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        function filterTasks(type) {
+            currentTaskFilter = type;
+            ['all', 'pending', 'completed'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === type) {
+                    btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white";
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800";
+                }
+            });
+            renderTasks();
+        }
+
+        let financeChart = null;
+
+        function renderFinance() {
+            const income = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const expense = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+
+            document.getElementById('total-income').innerText = `${income.toLocaleString()} UZS`;
+            document.getElementById('total-expense').innerText = `${expense.toLocaleString()} UZS`;
+            document.getElementById('net-balance').innerText = `${(income - expense).toLocaleString()} UZS`;
+
+            const list = document.getElementById('transactions-list');
+            list.innerHTML = '';
+
+            state.transactions.slice(-5).reverse().forEach(t => {
+                const div = document.createElement('div');
+                div.className = "p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 flex items-center justify-between text-xs";
+                div.innerHTML = `
+                    <div>
+                        <p class="font-bold">${escapeHtml(t.desc)}</p>
+                        <p class="text-[10px] text-slate-400">${t.date}</p>
+                    </div>
+                    <span class="font-bold ${t.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}">
+                        ${t.type === 'income' ? '+' : '-'}${t.amount.toLocaleString()} UZS
+                    </span>
+                `;
+                list.appendChild(div);
+            });
+
+            localStorage.setItem('zh_transactions', JSON.stringify(state.transactions));
+            renderDashboard();
+            updateFinanceChart(income, expense);
+        }
+
+        function addTransaction() {
+            const type = document.getElementById('fin-type').value;
+            const amount = parseFloat(document.getElementById('fin-amount').value);
+            const desc = document.getElementById('fin-desc').value;
+
+            if (!amount || !desc) return;
+
+            state.transactions.push({
+                id: Date.now(),
+                type,
+                amount,
+                desc,
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            document.getElementById('fin-amount').value = '';
+            document.getElementById('fin-desc').value = '';
+            renderFinance();
+        }
+
+        function updateFinanceChart(income, expense) {
+            const ctx = document.getElementById('financeChart').getContext('2d');
+            if (financeChart) financeChart.destroy();
+
+            financeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Daromad', 'Xarajat'],
+                    datasets: [{
+                        data: [income, expense],
+                        backgroundColor: ['#10b981', '#f43f5e'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function renderHabits() {
+            const container = document.getElementById('habits-container');
+            container.innerHTML = '';
+
+            state.habits.forEach(h => {
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-2xl glass-panel shadow-sm space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h5 class="font-bold text-sm">${escapeHtml(h.name)}</h5>
+                        <span class="text-xs text-amber-500 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-fire"></i> ${h.streak} Kun
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <p class="text-xs text-slate-400">Bugun bajarildimi?</p>
+                        <button onclick="toggleHabit(${h.id})" class="px-4 py-2 rounded-xl text-xs font-bold transition ${h.completedToday ? 'bg-amber-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">
+                            ${h.completedToday ? 'Bajarildi ✓' : 'Tasdiqlash'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            localStorage.setItem('zh_habits', JSON.stringify(state.habits));
+            renderDashboard();
+        }
+
+        function addHabit() {
+            const input = document.getElementById('habit-input');
+            if (!input.value.trim()) return;
+
+            state.habits.push({
+                id: Date.now(),
+                name: input.value.trim(),
+                streak: 0,
+                completedToday: false
+            });
+
+            input.value = '';
+            renderHabits();
+        }
+
+        function toggleHabit(id) {
+            const habit = state.habits.find(h => h.id === id);
+            if (habit) {
+                habit.completedToday = !habit.completedToday;
+                if (habit.completedToday) habit.streak += 1;
+                else habit.streak = Math.max(0, habit.streak - 1);
+                renderHabits();
+            }
+        }
+
+        function setTimerMode(mode) {
+            state.timer.mode = mode;
+            state.timer.isRunning = false;
+            clearInterval(state.timer.interval);
+
+            if (mode === 'work') state.timer.minutes = 25;
+            if (mode === 'shortBreak') state.timer.minutes = 5;
+            if (mode === 'longBreak') state.timer.minutes = 15;
+            state.timer.seconds = 0;
+
+            document.getElementById('timer-start-btn').innerHTML = '<i class="fa-solid fa-play"></i>';
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const m = String(state.timer.minutes).padStart(2, '0');
+            const s = String(state.timer.seconds).padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        function toggleTimer() {
+            state.timer.isRunning = !state.timer.isRunning;
+            const btn = document.getElementById('timer-start-btn');
+
+            if (state.timer.isRunning) {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                state.timer.interval = setInterval(() => {
+                    if (state.timer.seconds === 0) {
+                        if (state.timer.minutes === 0) {
+                            clearInterval(state.timer.interval);
+                            state.timer.isRunning = false;
+                            btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                            playAlarm();
+                            return;
+                        }
+                        state.timer.minutes--;
+                        state.timer.seconds = 59;
+                    } else {
+                        state.timer.seconds--;
+                    }
+                    updateTimerDisplay();
+                }, 1000);
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                clearInterval(state.timer.interval);
+            }
+        }
+
+        function resetTimer() {
+            setTimerMode(state.timer.mode);
+        }
+
+        function playAlarm() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            osc.connect(ctx.destination);
+            osc.frequency.setValueAtTime(440, ctx.currentTime);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.5);
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('gemini-api-key').value;
+            state.apiKey = key;
+            localStorage.setItem('zh_gemini_key', key);
+        }
+
+        function setAiMode(mode) {
+            state.aiMode = mode;
+            ['chat', 'summarize', 'translate', 'ideas'].forEach(m => {
+                const btn = document.getElementById(`ai-mode-${m}`);
+                if (m === mode) {
+                    btn.className = "w-full p-3 rounded-xl flex items-center gap-3 text-sm font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20";
+                } else {
+                    btn.className = "w-full p-3 rounded-xl flex items-center gap-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300";
+                }
+            });
+        }
+
+        async function sendAiMessage() {
+            const input = document.getElementById('ai-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            appendAiMessage('user', query);
+            input.value = '';
+
+            const loadingId = appendAiMessage('ai', "O'ylashmoqda...");
+
+            try {
+                let responseText = "";
+                if (state.apiKey) {
+                    // Call Gemini 3 Flash Preview API
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${state.apiKey}`;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: query }] }],
+                            systemInstruction: { parts: [{ text: "Siz o'zbek tilidagi aqlli va xushmuomala yordamchisiz." }] }
+                        })
+                    });
+                    const data = await res.json();
+                    responseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Javob olishda xatolik yuz berdi.";
+                } else {
+                    // Simulated Demo AI Response
+                    await new Promise(r => setTimeout(r, 1000));
+                    responseText = `[Demo Rejim]: "${query}" bo'yicha so'rovingiz qabul qilindi. To'liq AI imkoniyatlaridan foydalanish uchun Sozlamalardan Gemini API kalitini kiriting.`;
+                }
+                document.getElementById(loadingId).innerText = responseText;
+            } catch (err) {
+                document.getElementById(loadingId).innerText = "Xatolik yuz berdi. API kalitini tekshiring.";
+            }
+        }
+
+        function appendAiMessage(sender, text) {
+            const container = document.getElementById('ai-messages');
+            const id = 'msg-' + Date.now();
+            const div = document.createElement('div');
+            div.className = `flex items-start gap-3 max-w-2xl ${sender === 'user' ? 'ml-auto flex-row-reverse' : ''}`;
+            
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-full ${sender === 'user' ? 'bg-brand-600' : 'bg-indigo-600'} text-white flex items-center justify-center flex-shrink-0 text-sm shadow">
+                    <i class="fa-solid ${sender === 'user' ? 'fa-user' : 'fa-robot'}"></i>
+                </div>
+                <div id="${id}" class="p-4 rounded-2xl ${sender === 'user' ? 'rounded-tr-none bg-brand-500 text-white' : 'rounded-tl-none bg-slate-200 dark:bg-slate-800'} text-sm leading-relaxed">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function generatePassword() {
+            const len = document.getElementById('pass-length').value;
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
+            let pass = "";
+            for (let i = 0; i < len; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('gen-password-out').value = pass;
+        }
+
+        function copyGeneratedPassword() {
+            const pass = document.getElementById('gen-password-out').value;
+            if (pass) {
+                navigator.clipboard.writeText(pass);
+                alert('Parol nusxalandi!');
+            }
+        }
+
+        function analyzeText() {
+            const txt = document.getElementById('analyzer-text').value;
+            const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+            document.getElementById('word-count').innerText = words;
+            document.getElementById('char-count').innerText = txt.length;
+        }
+
+        function generateQrCode() {
+            const val = document.getElementById('qr-input').value;
+            const out = document.getElementById('qr-output');
+            out.innerHTML = '';
+            if (val) {
+                out.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(val)}" alt="QR Code" class="rounded-xl border border-slate-200 dark:border-slate-800">`;
+            }
+        }
+
+        // Helper Utility
+        function escapeHtml(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>
